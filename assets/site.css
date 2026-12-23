@@ -1,0 +1,108 @@
+/* VivekApp Studio — Shared Base Styles */
+:root {
+  color-scheme: light dark;
+  --accent-light: #5B3CE8;
+  --accent-dark: #C8FF2E;
+  --scrollbar-track-light: #EFEDF3;
+  --scrollbar-track-dark: #1A1B20;
+  --scrollbar-thumb-light: #747A61;
+  --scrollbar-thumb-dark: #5E5E63;
+  --ui-accent: var(--accent-light);
+  --ui-scroll-track: var(--scrollbar-track-light);
+  --ui-scroll-thumb: var(--scrollbar-thumb-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-accent: var(--accent-dark);
+    --ui-scroll-track: var(--scrollbar-track-dark);
+    --ui-scroll-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --ui-accent: light-dark(var(--accent-light), var(--accent-dark));
+    --ui-scroll-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --ui-scroll-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+html {
+  accent-color: var(--ui-accent);
+  scrollbar-color: var(--ui-scroll-thumb) var(--ui-scroll-track);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Color-scheme toggle icon visibility (works without JS via meta/media query) */
+.theme-icon-light {
+  display: none;
+}
+
+.theme-icon-dark {
+  display: inline-flex;
+}
+
+:root.dark .theme-icon-light,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: inline-flex;
+}
+
+:root.dark .theme-icon-dark,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark {
+  display: none;
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog#product-detail-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(56rem, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-y: auto;
+}
+
+dialog#product-detail-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog#product-detail-modal::backdrop {
+  background-color: rgba(13, 14, 18, 0.78);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

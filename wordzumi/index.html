@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
+      var valid = stored === "light" || stored === "dark" ? stored : null;
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = valid || "light dark";
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", valid ? valid === "dark" : prefersDark);
+    })();
+  </script>
+  <title>WORDZUMI — Infinite Word Search | VivekApp Studio</title>
+  <link rel="icon" type="image/jpeg" href="../assets/images/wordzumi-icon.jpg">
+  <meta name="description" content="Play with Words. Grow Without Limits. WORDZUMI features 8 themed worlds, offline daily sprints, coin rewards, and offline-first gameplay on Android.">
+  <meta property="og:title" content="WORDZUMI — Infinite Word Search | VivekApp Studio">
+  <meta property="og:description" content="Cozy offline-first Android word search puzzle game with 8 themed worlds, daily sprints, and coin rewards.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://vivekranjansahoo.github.io/wordzumi/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<!-- To create a page for another game: copy this folder, rename it, and change data-product-id to match data/products.js -->
+<body data-product-id="wordzumi" data-root-prefix="../" class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+
+  <!-- Studio Navigation Shell -->
+  <header class="sticky top-0 z-40 w-full bg-light-background/95 dark:bg-dark-background/95 backdrop-blur border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../index.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-lg">
+        <span class="w-8 h-8 rounded-lg bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary inline-flex items-center justify-center font-display text-title-md">V</span>
+        <span class="font-display text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">VivekApp Studio</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../index.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Home</a>
+        <a href="../index.html#explore" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Explore Products</a>
+        <a href="#highlights" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Highlights</a>
+        <a href="#support" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Support &amp; Legal</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="theme-icon-light items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-icon-dark items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <button id="menu-toggle-mobile" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+          <span id="menu-icon-mobile" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../index.html#explore" class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-gutter-sm px-gutter-md lg:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02]">
+          <span>Explore Products</span>
+        </a>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="md:hidden px-gutter-md py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+      <a href="../index.html" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Back to Studio</a>
+      <a href="#highlights" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Highlights</a>
+      <a href="#gallery" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Gallery</a>
+      <a href="#support" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Support &amp; Legal</a>
+      <a href="./privacy-policy.html" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Privacy Policy</a>
+      <a href="./terms.html" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Terms of Service</a>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-12 lg:py-section">
+    <!-- Breadcrumb -->
+    <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xl">
+      <a href="../index.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        Back to Studio
+      </a>
+      <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">/</span>
+      <span id="detail-breadcrumb" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Games &bull; Word Puzzle</span>
+    </div>
+
+    <!-- Product Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center mb-section">
+      <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img id="detail-icon" src="../assets/images/wordzumi-icon.jpg" width="64" height="64" decoding="async" alt="WORDZUMI Game Icon" class="w-16 h-16 rounded-lg object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <div class="min-w-0">
+            <h1 id="detail-name" class="font-display text-display-md-mobile sm:text-display-md text-light-on-surface dark:text-dark-on-surface">WORDZUMI</h1>
+            <p id="detail-subtitle" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Infinite Word Search &bull; Android</p>
+            <p id="detail-package" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">com.vivekapp.wordzumi</p>
+          </div>
+        </div>
+
+        <p id="detail-tagline" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Play with Words. Grow Without Limits.</p>
+        <p id="detail-description" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Explore 8 handcrafted themed worlds, sharpen your focus in offline daily sprints, and uncover words in every direction — engineered for fast, distraction-free mobile play.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="detail-status" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Available</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">android</span>
+            <span id="detail-platform">Android</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">wifi_off</span>
+            Offline-First
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <div id="detail-store-cta">
+            <span class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
+              <span>Android Release Ready</span>
+            </span>
+          </div>
+          <a href="#support" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+            Support &amp; Legal
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-xl overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm">
+          <img id="detail-hero" src="../assets/images/wordzumi-hero.jpg" width="1024" height="500" fetchpriority="high" decoding="async" alt="WORDZUMI — Infinite Word Search banner" class="w-full h-auto aspect-[1024/500] object-cover rounded-lg">
+        </div>
+      </div>
+    </section>
+
+    <!-- Gameplay & Core Features (auto-rendered from data/products.js) -->
+    <section id="highlights" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Highlights &amp; Features</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Designed for tactile word discovery</h2>
+      </div>
+
+      <div id="detail-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></div>
+    </section>
+
+    <!-- Preview Gallery (auto-rendered from data/products.js) -->
+    <section id="gallery" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Preview Gallery</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Visuals &amp; Artwork</h2>
+      </div>
+      <div id="detail-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+    </section>
+
+    <!-- Privacy Policy, Terms & Support -->
+    <section id="support" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Privacy Policy</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Offline-first local storage, AdMob consent controls, and Google Play Billing details.
+            </p>
+          </div>
+          <a id="detail-privacy-link" href="./privacy-policy.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Read Privacy Policy &rarr;</a>
+        </div>
+
+        <div id="detail-terms-card" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Terms of Service</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              License, virtual items, optional Remove Ads purchase, and usage terms.
+            </p>
+          </div>
+          <a id="detail-terms-link" href="./terms.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Read Terms &rarr;</a>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Player Support</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Questions, purchase help, or bug reports? Reach VivekApp Studio directly.
+            </p>
+          </div>
+          <a id="detail-support-link" href="mailto:work.vivekranjansahoo@gmail.com?subject=WORDZUMI%20Support" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline break-all">work.vivekranjansahoo@gmail.com &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Studio Products (auto-rendered from data/products.js) -->
+    <section id="related" class="py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-gutter-lg">More from VivekApp Studio</h2>
+      <div id="detail-related" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">&copy; 2026 VivekApp Studio (Vivek Ranjan Sahoo). All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="./privacy-policy.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Privacy</a>
+        <a href="./terms.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Terms</a>
+        <a href="mailto:work.vivekranjansahoo@gmail.com" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">work.vivekranjansahoo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/products.js"></script>
+  <script src="../assets/site.js"></script>
+  <script src="../assets/game-detail.js"></script>
+</body>
+</html>

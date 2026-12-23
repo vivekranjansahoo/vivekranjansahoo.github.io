@@ -1,350 +1,730 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VivekApp Games — Independent mobile puzzle studio building cozy, offline-first Android games including WORDZUMI." />
-  <title>VivekApp Games — Indie Puzzle Studio</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #fff9f4;
-      --surface: #ffffff;
-      --soft: #fff0e7;
-      --peach: #ffe3d2;
-      --text: #292421;
-      --muted: #625e5a;
-      --accent: #984800;
-      --orange: #f5822a;
-      --border: #ede7e1;
-      --success-bg: #beffda;
-      --success-fg: #003824;
-      --radius-lg: 20px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-block-size: 100dvb;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, var(--soft) 0%, var(--bg) 280px, var(--bg) 100%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent);
-      text-underline-offset: 3px;
-    }
-
-    a:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-
-    .container {
-      inline-size: min(960px, 100% - 2rem);
-      margin-inline: auto;
-    }
-
-    header {
-      padding-block: 1.25rem;
-      border-block-end: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-    }
-
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: safe center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      inline-size: 38px;
-      block-size: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--orange);
-      color: var(--text);
-      font-weight: 900;
-      border: 1px solid var(--border);
-    }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-weight: 600;
-      padding-block: 0.35rem;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    main {
-      padding-block: 2.5rem 3.5rem;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding-block: 2rem;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-      margin-block-end: 2.5rem;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background: var(--soft);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 0.2rem 0.8rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-block-end: 0.75rem;
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.65rem);
-      line-height: 1.2;
-    }
-
-    h2 {
-      margin: 0 0 1rem;
-      font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
-      color: var(--accent);
-    }
-
-    h3 {
-      margin: 0;
-      font-size: 1.2rem;
-    }
-
-    .lead {
-      margin: 0;
-      max-inline-size: 62ch;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: 1.25rem;
-      margin-block-end: 2.5rem;
-    }
-
-    .game-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 0.9rem;
-    }
-
-    .card-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .status-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: var(--radius-pill);
-      padding: 0.2rem 0.7rem;
-      background: var(--success-bg);
-      color: var(--success-fg);
-    }
-
-    .status-pill.soon {
-      background: var(--peach);
-      color: var(--accent);
-    }
-
-    .game-meta {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .package-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      padding-block-start: 0.35rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 44px;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--accent);
-    }
-
-    .btn.primary {
-      background: var(--orange);
-      color: var(--text);
-      border-color: var(--orange);
-    }
-
-    .contact-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-    }
-
-    .contact-panel p {
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-    }
-
-    footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 1.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
+      var valid = stored === "light" || stored === "dark" ? stored : null;
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = valid || "light dark";
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", valid ? valid === "dark" : prefersDark);
+    })();
+  </script>
+  <title>VivekApp Studio — Independent Mobile Games, Apps &amp; Digital Products</title>
+  <meta name="description" content="VivekApp Studio — An independent digital studio creating cozy, offline-first Android puzzle games (including WORDZUMI), useful applications, and experimental products.">
+  <meta property="og:title" content="VivekApp Studio — Small Studio. Big Ideas. Products Worth Exploring.">
+  <meta property="og:description" content="Independent mobile games, Android applications, AI-powered tools, and experimental digital products.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://vivekranjansahoo.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
-<body>
-  <header>
-    <div class="container nav-bar">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span>VivekApp Games</span>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+
+  <!-- Sticky Navigation Shell -->
+  <header class="sticky top-0 z-40 w-full bg-light-background/95 dark:bg-dark-background/95 backdrop-blur border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-lg">
+        <span class="w-8 h-8 rounded-lg bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary inline-flex items-center justify-center font-display text-title-md">V</span>
+        <span class="font-display text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">VivekApp Studio</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#games">Games</a></li>
-          <li><a href="./wordzumi/privacy-policy.html">WORDZUMI Privacy</a></li>
-          <li><a href="#contact">Support</a></li>
-        </ul>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#top" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Home</a>
+        <a href="#explore" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Explore Products</a>
+        <a href="#explore" data-nav-filter="Games" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Games</a>
+        <a href="#explore" data-nav-filter="Applications" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Apps</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">About</a>
+        <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Contact</a>
       </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="theme-icon-light items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-icon-dark items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <button id="menu-toggle-mobile" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span id="menu-icon-mobile" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#explore" class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-gutter-sm px-gutter-md lg:px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span>Explore Products</span>
+        </a>
+      </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="md:hidden px-gutter-md py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+      <a href="#top" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Home</a>
+      <a href="#explore" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Explore Products</a>
+      <a href="./wordzumi/index.html" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">WORDZUMI</a>
+      <a href="#about" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">About</a>
+      <a href="./wordzumi/privacy-policy.html" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">WORDZUMI Privacy</a>
+      <a href="#contact" class="py-2.5 px-3 rounded-lg font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Contact</a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Independent Android Game Studio</span>
-      <h1>Cozy, Offline-First Puzzle Games</h1>
-      <p class="lead">
-        VivekApp crafts lightweight, playable-anywhere mobile puzzle games designed to feel crisp,
-        fair, and enjoyable on every Android phone — whether you are online or offline.
-      </p>
-    </section>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-12 lg:py-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">VivekApp Studio &bull; Independent Digital Lab</span>
+          </div>
 
-    <section id="games" aria-labelledby="games-heading">
-      <h2 id="games-heading">Published &amp; Upcoming Games</h2>
-      <div class="games-grid">
-        <article class="game-card">
-          <div class="card-top">
-            <div>
-              <h3>WORDZUMI — Infinite Word Search</h3>
-              <div class="package-id">com.vivekapp.wordzumi</div>
-            </div>
-            <span class="status-pill">Android Release Ready</span>
-          </div>
-          <p class="game-meta">
-            Play with Words. Grow Without Limits. Swipe horizontally, vertically, and diagonally
-            across 8 themed worlds, offline daily sprints, coin rewards, and cozy puzzle levels.
-          </p>
-          <div class="card-actions">
-            <a class="btn primary" href="./wordzumi/privacy-policy.html">Privacy Policy</a>
-            <a class="btn" href="mailto:work.vivekranjansahoo@gmail.com?subject=WORDZUMI%20Support">Support</a>
-          </div>
-        </article>
+          <h1 class="font-display text-display-lg-mobile sm:text-display-md lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Small Studio. Big Ideas. Products Worth Exploring.</h1>
 
-        <!-- Copy an <article class="game-card"> block below whenever you launch your next game -->
-        <article class="game-card">
-          <div class="card-top">
-            <div>
-              <h3>More Puzzle Worlds Coming Soon</h3>
-              <div class="package-id">com.vivekapp.*</div>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">We build cozy, offline-first mobile games, useful apps, and digital experiences designed to make everyday moments more interesting.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#explore" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>Explore Products</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a href="#about" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>About the Studio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Artistic Studio Visual Composition -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-xl overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm">
+            <img src="./assets/images/studio-hero.jpg" width="1376" height="768" fetchpriority="high" decoding="async" alt="VivekApp Studio floating mobile game and application showcase" class="w-full h-auto aspect-[16/9] sm:h-[360px] object-cover rounded-lg">
+            <!-- Floating Product Anchors -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-sm">
+              <a href="./wordzumi/index.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                <img src="./assets/images/wordzumi-icon.jpg" width="512" height="512" decoding="async" alt="WORDZUMI icon" class="w-9 h-9 rounded-md object-cover shrink-0">
+                <div class="min-w-0">
+                  <p class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">WORDZUMI</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Puzzle Game</p>
+                </div>
+              </a>
+              <a href="#explore" data-nav-filter="Applications" class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                <span class="w-9 h-9 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">apps</span>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Utility Apps</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">In Pipeline</p>
+                </div>
+              </a>
+              <a href="#explore" data-nav-filter="AI Products" class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                <span class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">AI Labs</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Experiments</p>
+                </div>
+              </a>
             </div>
-            <span class="status-pill soon">In Development</span>
           </div>
-          <p class="game-meta">
-            Future offline-first mobile games and cloud-backed puzzle adventures from VivekApp
-            will appear here alongside their dedicated Google Play links and privacy policies.
-          </p>
-          <div class="card-actions">
-            <a class="btn" href="#contact">Stay Updated</a>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="contact-panel" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Support &amp; Developer Contact</h2>
-      <p>
-        Need help with game progress, purchases, or privacy questions? Reach us directly at
-        <a href="mailto:work.vivekranjansahoo@gmail.com">work.vivekranjansahoo@gmail.com</a>.
-      </p>
+    <!-- Featured Product (auto-rendered from data/products.js where featured: true) -->
+    <section id="featured" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant dark:border-dark-outline-variant"></section>
+
+    <!-- Explore All Products — Core Discovery System -->
+    <section id="explore" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Product Catalogue</span>
+          <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface dark:text-dark-on-surface">Explore All Products</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+            Every game, application, and studio experiment — powered by a single catalogue file (<code class="font-mono text-label-sm">data/products.js</code>).
+          </p>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <form id="product-search-form" role="search" class="relative flex items-center w-full sm:w-64 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant focus-within:border-light-primary dark:focus-within:border-dark-primary transition-colors duration-state-change">
+            <input id="product-search-input" type="search" aria-label="Search studio products" placeholder="Search products, tags..." class="w-full min-h-[44px] bg-transparent border-0 pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            <span class="material-symbols-outlined text-title-md absolute right-3 text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+          </form>
+
+          <select id="product-sort-select" aria-label="Sort products" class="min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus:ring-light-primary dark:focus:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary">
+            <option value="featured">Sort: Featured</option>
+            <option value="latest">Sort: Latest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category & Status Filter Bars -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md mb-gutter-xl pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by category">
+          <button type="button" data-filter-category="All" aria-pressed="true" class="cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All Products</button>
+          <button type="button" data-filter-category="Games" aria-pressed="false" class="cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Games</button>
+          <button type="button" data-filter-category="Applications" aria-pressed="false" class="cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Applications</button>
+          <button type="button" data-filter-category="AI Products" aria-pressed="false" class="cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">AI Products</button>
+          <button type="button" data-filter-category="Experiments" aria-pressed="false" class="cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Experiments</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by status">
+          <button type="button" data-filter-status="All" aria-pressed="true" class="status-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All Status</button>
+          <button type="button" data-filter-status="Available" aria-pressed="false" class="status-chip px-gutter-md py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Available</button>
+          <button type="button" data-filter-status="Coming Soon" aria-pressed="false" class="status-chip px-gutter-md py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Coming Soon</button>
+          <button type="button" data-filter-status="In Development" aria-pressed="false" class="status-chip px-gutter-md py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">In Development</button>
+          <button type="button" data-filter-status="Experimental" aria-pressed="false" class="status-chip px-gutter-md py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Experimental</button>
+        </div>
+      </div>
+
+      <!-- Product Grid (auto-rendered from data/products.js) -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch" aria-live="polite"></div>
+
+      <!-- Empty Search State -->
+      <div id="products-empty" hidden class="flex flex-col items-center justify-center text-center gap-gutter-md py-section px-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-display-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+        <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">No matching products found</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+          No studio products match your current category, status, or search query.
+        </p>
+        <button id="reset-filters-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Studio Philosophy -->
+    <section id="about" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Studio Philosophy</span>
+          <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance">Built with curiosity. Designed with purpose.</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            An independent digital studio creating playful experiences, useful applications, and products people love.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+          <article class="h-full flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">sentiment_satisfied</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Enjoyable to use</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Thoughtful pacing, tactile feedback, and clear visual hierarchy make software feel welcoming.</p>
+          </article>
+          <article class="h-full flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">speed</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Performance &amp; simplicity</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fast launch times, lightweight footprints, and offline-first reliability come before feature bloat.</p>
+          </article>
+          <article class="h-full flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">devices</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Built for real users</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every game and tool is shaped around real everyday moments rather than artificial engagement loops.</p>
+          </article>
+          <article class="h-full flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md" aria-hidden="true">science</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Continuous craft</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Every project is an opportunity to experiment, refine the architecture, and raise the bar for the next release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming Soon / What's Next (auto-rendered from data/products.js) -->
+    <section id="upcoming" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase">What&rsquo;s Next</span>
+        <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface dark:text-dark-on-surface">In the Studio Pipeline</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+          Upcoming product tracks currently in active exploration and engineering. No fixed release dates — shipped when ready.
+        </p>
+      </div>
+
+      <div id="upcoming-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></div>
+    </section>
+
+    <!-- Contact & Support -->
+    <section id="contact" class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Contact &amp; Support</span>
+            <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Get in touch with the studio</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              Need help with game progress, purchases, privacy questions, or collaboration inquiries? Reach out directly.
+            </p>
+            <a href="mailto:work.vivekranjansahoo@gmail.com" class="inline-flex items-center gap-gutter-sm self-start min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg break-all transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">mail</span>
+              <span>work.vivekranjansahoo@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <a href="mailto:work.vivekranjansahoo@gmail.com?subject=Product%20Support%20—%20VivekApp%20Studio" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">support_agent</span>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Product Support</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Help with WORDZUMI or any studio release.</p>
+            </a>
+            <a href="mailto:work.vivekranjansahoo@gmail.com?subject=Business%20Inquiry%20—%20VivekApp%20Studio" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">handshake</span>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Business Inquiries</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Publishing, partnerships, and press.</p>
+            </a>
+            <a href="mailto:work.vivekranjansahoo@gmail.com?subject=Feedback%20—%20VivekApp%20Studio" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">forum</span>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Feedback &amp; Ideas</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Feature requests and bug reports.</p>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2026 VivekApp Games (Vivek Ranjan Sahoo)</span>
-      <span><a href="./wordzumi/privacy-policy.html">WORDZUMI Privacy Policy</a></span>
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-section">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded-lg bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary inline-flex items-center justify-center font-display text-label-lg">V</span>
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface">VivekApp Studio</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Independent digital studio building mobile games, useful apps, and experiments.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">Products</h3>
+          <a href="#explore" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Explore All</a>
+          <a href="#explore" data-nav-filter="Games" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Games</a>
+          <a href="#explore" data-nav-filter="Applications" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Applications</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">Featured</h3>
+          <a href="./wordzumi/index.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">WORDZUMI</a>
+          <a href="#upcoming" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Upcoming Pipeline</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface uppercase">Legal &amp; Support</h3>
+          <a href="./wordzumi/privacy-policy.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">WORDZUMI Privacy Policy</a>
+          <a href="./wordzumi/terms.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">WORDZUMI Terms of Service</a>
+          <a href="mailto:work.vivekranjansahoo@gmail.com" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Support Email</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">&copy; 2026 VivekApp Studio (Vivek Ranjan Sahoo). All rights reserved.</p>
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline-first mobile craft &bull; Hosted on GitHub Pages</p>
+      </div>
     </div>
   </footer>
+
+  <!-- Reusable Native Product Detail Modal -->
+  <dialog id="product-detail-modal" closedby="any" aria-labelledby="modal-product-title">
+    <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl text-light-on-surface dark:text-dark-on-surface">
+      <div class="flex items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img id="modal-product-icon" src="./assets/images/wordzumi-icon.jpg" width="48" height="48" alt="" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <div class="min-w-0">
+            <h2 id="modal-product-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate"></h2>
+            <p id="modal-product-meta" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+          </div>
+        </div>
+        <form method="dialog">
+          <button type="submit" autofocus aria-label="Close product details" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="py-gutter-lg flex flex-col gap-gutter-lg">
+        <img id="modal-product-hero" src="./assets/images/wordzumi-hero.jpg" width="1024" height="500" alt="" class="w-full h-auto aspect-[1024/500] object-cover rounded-lg border border-light-outline-variant dark:border-dark-outline-variant">
+        <p id="modal-product-desc" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <div>
+          <h3 id="modal-features-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-sm">Key Highlights</h3>
+          <ul id="modal-product-features" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></ul>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a id="modal-privacy-link" href="./wordzumi/privacy-policy.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">Privacy Policy</a>
+            <a id="modal-terms-link" href="./wordzumi/terms.html" hidden class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">Terms of Service</a>
+            <a id="modal-support-link" href="mailto:work.vivekranjansahoo@gmail.com" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">Support</a>
+          </div>
+          <div id="modal-actions" class="flex flex-wrap items-center gap-gutter-sm">
+            <a id="modal-page-link" href="./wordzumi/index.html" hidden class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span>Full Page</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">open_in_new</span>
+            </a>
+            <span id="modal-store-cta"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/products.js"></script>
+  <script src="./assets/site.js"></script>
+  <script>
+    (function () {
+      const ui = window.VivekAppUI;
+      const esc = ui.escapeHtml;
+      const url = (p) => ui.resolveUrl(p, "./");
+      const PRODUCTS_CATALOGUE = window.PRODUCTS_CATALOGUE || [];
+
+      ui.init();
+
+      let activeCategory = "All";
+      let activeStatus = "All";
+      let searchQuery = "";
+      let sortMode = "featured";
+
+      // Auto-render Featured Product (first product with featured: true, else first Available)
+      function renderFeatured() {
+        const section = document.getElementById("featured");
+        if (!section) return;
+        const p = PRODUCTS_CATALOGUE.find((item) => item.featured) || PRODUCTS_CATALOGUE[0];
+        if (!p) { section.hidden = true; return; }
+
+        const featureIcons = ["public", "bolt", "monetization_on", "explore", "wifi_off"];
+        const featureTiles = (p.features || []).map((f, idx) => `
+          <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant ${idx === p.features.length - 1 && p.features.length % 2 === 1 ? "sm:col-span-2" : ""}">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">${featureIcons[idx % featureIcons.length]}</span>
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">${esc(f)}</span>
+          </div>
+        `).join("");
+
+        const primaryAction = p.pageUrl
+          ? `<a href="${esc(url(p.pageUrl))}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"><span>View Game Page</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>`
+          : `<button type="button" data-open-modal="${esc(p.id)}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]"><span>View Product Details</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>`;
+
+        section.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Featured Release</span>
+            <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface dark:text-dark-on-surface">${esc(p.name)}${p.subtitle ? " — " + esc(p.subtitle) : ""}</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="relative rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                <img src="${esc(url(p.heroImage))}" width="${p.heroWidth || 1024}" height="${p.heroHeight || 500}" loading="lazy" decoding="async" alt="${esc(p.name)} showcase artwork" class="w-full h-auto aspect-[1024/500] object-cover">
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="${esc(url(p.icon))}" width="40" height="40" loading="lazy" decoding="async" alt="${esc(p.name)} icon" class="w-10 h-10 rounded-lg object-cover">
+                  <div>
+                    <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${esc(p.name)}</p>
+                    <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${esc(p.packageId || p.type)}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">android</span>
+                    ${esc(p.platform)}
+                  </span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">${esc(p.storeLinks?.label || p.status)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">${esc(p.tagline || p.shortDescription)}</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">${esc(p.fullDescription)}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">${featureTiles}</div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                ${primaryAction}
+                ${p.privacyPolicyUrl ? `<a href="${esc(url(p.privacyPolicyUrl))}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Privacy Policy</a>` : ""}
+                ${p.termsUrl ? `<a href="${esc(url(p.termsUrl))}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Terms</a>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        const empty = document.getElementById("products-empty");
+        if (!grid || !empty) return;
+
+        const filtered = PRODUCTS_CATALOGUE.filter((p) => {
+          const matchCat = activeCategory === "All" || p.category === activeCategory || (activeCategory === "Experiments" && p.status === "Experimental");
+          const matchStatus = activeStatus === "All" || p.status === activeStatus;
+          const q = searchQuery.trim().toLowerCase();
+          const matchSearch = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q) ||
+            (p.packageId && p.packageId.toLowerCase().includes(q)) ||
+            (p.tags || []).some((t) => t.includes(q));
+          return matchCat && matchStatus && matchSearch;
+        });
+
+        if (sortMode === "featured") {
+          filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        } else {
+          filtered.sort((a, b) => (b.releaseDate || "").localeCompare(a.releaseDate || ""));
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          empty.hidden = false;
+          return;
+        }
+
+        empty.hidden = true;
+        const showComingSoonCard = !searchQuery.trim() && activeStatus === "All" && (activeCategory === "All" || activeCategory === "Games");
+        const comingSoonCard = showComingSoonCard ? `
+          <article class="h-full flex flex-col items-center justify-center text-center gap-gutter-md p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container-low/60 dark:bg-dark-surface-container-low/60 border border-dashed border-light-outline dark:border-dark-outline-variant">
+            <span class="w-14 h-14 rounded-2xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rocket_launch</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs max-w-sm">
+              <span class="self-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Coming Soon</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">More Games Coming Soon</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                New offline-first mobile games and apps from VivekApp Studio are in the works and will appear right here as they launch.
+              </p>
+            </div>
+            <a href="#contact" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+              <span>Stay Updated</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        ` : "";
+        grid.innerHTML = filtered.map((p) => {
+          const badgeStyle = p.status === "Available"
+            ? "bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
+            : "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container";
+
+          const cardAction = p.pageUrl
+            ? `<a href="${esc(url(p.pageUrl))}" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">View Details <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span></a>`
+            : `<button type="button" data-open-modal="${esc(p.id)}" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">View Details <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span></button>`;
+
+          return `
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                  <img src="${esc(url(p.heroImage))}" width="${p.heroWidth || 1200}" height="${p.heroHeight || 896}" alt="${esc(p.name)} artwork" class="w-full h-auto aspect-[1024/500] object-cover" loading="lazy" decoding="async">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="${esc(url(p.icon))}" width="40" height="40" alt="${esc(p.name)} icon" class="w-10 h-10 rounded-lg object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0" loading="lazy" decoding="async">
+                    <div class="min-w-0">
+                      <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">${esc(p.name)}</h3>
+                      <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${esc(p.category)} &bull; ${esc(p.platform)}</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${badgeStyle}">${esc(p.status)}</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${esc(p.shortDescription)}</p>
+              </div>
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                ${cardAction}
+                <button type="button" data-open-modal="${esc(p.id)}" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary underline">${p.pageUrl ? "Quick preview" : esc(p.storeLinks?.label || p.status)}</button>
+              </footer>
+            </article>
+          `;
+        }).join("") + comingSoonCard;
+      }
+
+      function renderUpcoming() {
+        const container = document.getElementById("upcoming-grid");
+        if (!container) return;
+        const upcoming = PRODUCTS_CATALOGUE.filter((p) => p.status !== "Available");
+        if (upcoming.length === 0) {
+          container.className = "grid grid-cols-1";
+          container.innerHTML = `
+            <article class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg p-gutter-lg sm:p-gutter-xl rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline dark:border-dark-outline-variant">
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upcoming</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">More coming soon</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                    Future mobile games, apps, and experiments from VivekApp Studio will be announced here as soon as they are ready to share.
+                  </p>
+                </div>
+              </div>
+              <a href="#contact" class="shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+                <span>Contact Studio</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          `;
+          return;
+        }
+        container.className = "grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch";
+        container.innerHTML = upcoming.map((p) => `
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="${esc(url(p.heroImage))}" width="${p.heroWidth || 1200}" height="${p.heroHeight || 896}" alt="${esc(p.name)} concept" class="w-full h-40 object-cover rounded-md border border-light-outline-variant dark:border-dark-outline-variant" loading="lazy" decoding="async">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">${esc(p.category)}</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">${esc(p.status)}</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">${esc(p.name)}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${esc(p.shortDescription)}</p>
+            </div>
+            <button type="button" data-open-modal="${esc(p.id)}" class="self-start font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline rounded">Inspect Concept &rarr;</button>
+          </article>
+        `).join("");
+      }
+
+      function updateFilterUI() {
+        document.querySelectorAll(".cat-chip").forEach((btn) => {
+          const active = btn.dataset.filterCategory === activeCategory;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.className = active
+            ? "cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+            : "cat-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+        });
+        document.querySelectorAll(".status-chip").forEach((btn) => {
+          const active = btn.dataset.filterStatus === activeStatus;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.className = active
+            ? "status-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+            : "status-chip px-gutter-md py-1.5 rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+        });
+      }
+
+      function quickFilterCategory(cat) {
+        activeCategory = cat;
+        activeStatus = "All";
+        updateFilterUI();
+        renderProducts();
+      }
+
+      function resetFilters() {
+        activeCategory = "All";
+        activeStatus = "All";
+        searchQuery = "";
+        const input = document.getElementById("product-search-input");
+        if (input) input.value = "";
+        updateFilterUI();
+        renderProducts();
+      }
+
+      // Native <dialog> modal management
+      const modal = document.getElementById("product-detail-modal");
+      function openProductModal(id) {
+        const p = PRODUCTS_CATALOGUE.find((item) => item.id === id);
+        if (!p || !modal) return;
+        const iconEl = document.getElementById("modal-product-icon");
+        iconEl.src = url(p.icon);
+        iconEl.alt = `${p.name} icon`;
+        document.getElementById("modal-product-title").textContent = p.name;
+        const metaParts = [p.category, p.platform, p.status];
+        if (p.packageId) metaParts.push(p.packageId);
+        document.getElementById("modal-product-meta").textContent = metaParts.join(" • ");
+        const heroEl = document.getElementById("modal-product-hero");
+        heroEl.src = url(p.heroImage);
+        heroEl.width = p.heroWidth || 1376;
+        heroEl.height = p.heroHeight || 768;
+        heroEl.alt = `${p.name} preview`;
+        document.getElementById("modal-product-desc").textContent = p.fullDescription;
+        document.getElementById("modal-features-heading").textContent = p.category === "Games" ? "Gameplay & Features" : "Purpose & Key Features";
+        document.getElementById("modal-product-features").innerHTML = (p.features || []).map((f) =>
+          `<li class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md shrink-0" aria-hidden="true">check_circle</span><span>${esc(f)}</span></li>`
+        ).join("");
+        document.getElementById("modal-privacy-link").href = url(p.privacyPolicyUrl || "#contact");
+        const termsLink = document.getElementById("modal-terms-link");
+        if (p.termsUrl) {
+          termsLink.href = url(p.termsUrl);
+          termsLink.hidden = false;
+        } else {
+          termsLink.hidden = true;
+        }
+        document.getElementById("modal-support-link").href = p.supportUrl || "mailto:work.vivekranjansahoo@gmail.com";
+
+        const pageLink = document.getElementById("modal-page-link");
+        if (p.pageUrl) {
+          pageLink.href = url(p.pageUrl);
+          pageLink.hidden = false;
+        } else {
+          pageLink.hidden = true;
+        }
+
+        const cta = document.getElementById("modal-store-cta");
+        if (p.storeLinks && p.storeLinks.googlePlay) {
+          cta.innerHTML = `<a href="${esc(p.storeLinks.googlePlay)}" rel="noopener noreferrer" class="inline-flex items-center min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">Get it on Google Play</a>`;
+        } else {
+          cta.innerHTML = `<span class="inline-flex items-center min-h-[40px] px-gutter-lg py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary font-label text-label-lg">${esc(p.storeLinks?.label || p.status)}</span>`;
+        }
+
+        modal.showModal();
+      }
+
+      if (modal && !('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = modal.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        modal.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+        modal.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) modal.close(); });
+      }
+      if (modal) modal.addEventListener("close", () => { modal.returnValue = ""; });
+
+      document.addEventListener("click", (e) => {
+        const modalTrigger = e.target.closest("[data-open-modal]");
+        if (modalTrigger) {
+          openProductModal(modalTrigger.dataset.openModal);
+          return;
+        }
+        const navFilter = e.target.closest("[data-nav-filter]");
+        if (navFilter) quickFilterCategory(navFilter.dataset.navFilter);
+      });
+
+      document.querySelectorAll(".cat-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.filterCategory;
+          updateFilterUI();
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll(".status-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeStatus = btn.dataset.filterStatus;
+          updateFilterUI();
+          renderProducts();
+        });
+      });
+
+      document.getElementById("product-search-form").addEventListener("submit", (e) => e.preventDefault());
+      document.getElementById("product-search-input").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("product-sort-select").addEventListener("change", (e) => {
+        sortMode = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+
+      renderFeatured();
+      renderProducts();
+      renderUpcoming();
+    })();
+  </script>
 </body>
 </html>
